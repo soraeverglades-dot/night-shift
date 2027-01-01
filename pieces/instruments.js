@@ -179,7 +179,7 @@ function make(id) {
   g.userData = { id, size, boxes, halves: u.halves, open: u.open || 0 }; return g;
 }
 const setOpen = (g, k) => g.userData.halves?.forEach((h, i) => { h.rotation.y = (i ? -1 : 1) * g.userData.open * k; });
-window.Instruments = { INFO, SUPPLY, make, setOpen, M, ids: Object.keys(INFO), get: id => INFO[id] || SUPPLY[id], GROUPS: ['Cutting', 'Clamping', 'Grasping', 'Retracting', 'Suction', 'Suturing', 'Laparoscopic', 'Bone'] };
+window.Instruments = { kit: { T, V, G, mesh, bar, sbar, tube, rod, box, ball, ring, cone, strap, bend, ringed, jawBar, blade, knife, thumb, lapTool, satin, steel, gold, dark, blueP, white, clear, mat, MAKE }, INFO, SUPPLY, make, setOpen, M, ids: Object.keys(INFO), get: id => INFO[id] || SUPPLY[id], GROUPS: ['Cutting', 'Clamping', 'Grasping', 'Retracting', 'Suction', 'Suturing', 'Laparoscopic', 'Bone'] };
 // A room of soft light panels, so steel has something to reflect.
 window.Instruments.environment = renderer => { const s = new T.Scene(); s.background = new T.Color(0x39474d); const p = (x, y, z, w, h, i, c = 0xffffff) => { const o = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(c).multiplyScalar(i), side: T.DoubleSide })); o.position.set(x, y, z); o.lookAt(0, 0, 0); s.add(o); }; p(0, 9, 0, 7, 7, 7); p(-8, 4, 3, 4, 6, 2.4, 0xdff4ff); p(8, 3, -2, 3, 7, 2.2, 0xfff0dd); p(0, 2, 9, 9, 2, 1.4); p(0, 1, -9, 10, 3, .9, 0xbfe6e6); p(0, -6, 0, 14, 14, .35, 0x2f7f93); const g = new T.PMREMGenerator(renderer), r = g.fromScene(s, .03).texture; g.dispose(); return r; };
 }

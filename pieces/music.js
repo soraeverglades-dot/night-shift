@@ -16,5 +16,5 @@ function play16(n, t, on) { // n: which sixteenth note of the loop (0-63)
   if (on.bed && LEAD[n]) tone(LEAD[n], t, .9, .06, 'triangle');
   if (on.doors) { if (LEAD[n]) tone(LEAD[n] * 1.5, t, .9, .025, 'triangle'); if (q === 0) CH[bar].slice(1).forEach(f => tone(f * 2, t, 2.6, .02)); }
 }
-window.nightShift = { BPM, play16, useAudio: wire_up };
+window.nightShift = { duck(v) { if (bus) bus.gain.setTargetAtTime(v ? .32 : 1, ac.currentTime, .12); }, BPM, play16, useAudio: wire_up };
 }

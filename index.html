@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Night shift</title>
-<meta name="claude:search" content="A 3D game about a surgical technologist's night shift: get dressed, check the room, scrub, gown, count, pass instruments, care for the patient and clean up. Nine made-up patients, five guided and four to figure out, plus a lab where all fifty surgical instruments can be tried. Also: scrub tech simulator, instrument trainer.">
-<meta name="description" content="Play a scrub tech's whole night in 3D, and learn fifty surgical instruments by using them.">
+<meta name="claude:search" content="A 3D game about a surgical technologist's night shift: get dressed, check the room, scrub, gown, set up your table, count, pass instruments, care for the patient and clean up. Nine made-up patients, five guided and four to figure out, nine sudden emergencies, plus a lab where seventy surgical instruments and ten sutures can be tried. Play as anyone. Also: scrub tech simulator, instrument trainer.">
+<meta name="description" content="Play a scrub tech's whole night in 3D, and learn seventy surgical instruments by using them.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700&display=swap">
 <style>
@@ -44,8 +44,14 @@ fieldset legend{padding:0;margin-bottom:8px;color:var(--soft);font-size:15px}.sw
 #orVit{position:fixed;z-index:2;left:14px;top:54px;padding:4px;font-size:14px;color:#dfe7e8;text-shadow:0 1px 3px #000c,0 0 12px #0008}#orVit b{color:#fff;font-size:18px;margin-left:10px}#orVit b:first-child{margin-left:0}
 #orTag{position:absolute;z-index:2;transform:translate(-50%,-100%);background:#f3f5f4;color:#0d1416;font-weight:700;font-size:15px;border-radius:8px;padding:5px 11px;white-space:nowrap;pointer-events:none}
 #spots{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}.spot{position:absolute;left:0;top:0;pointer-events:auto;display:flex;align-items:center;gap:9px;background:none;backdrop-filter:none;padding:6px 10px 6px 8px;min-height:44px;white-space:nowrap;text-shadow:0 1px 3px #000d,0 0 10px #000a;font-weight:700}.spot:hover{background:#0b111399}.spot i{width:20px;height:20px;border-radius:50%;background:#fff;border:5px solid #0b1113cc;box-shadow:0 0 0 2px #fff,0 0 0 0 #ffffff88;animation:pulse 1.8s infinite;display:grid;place-items:center;font-style:normal}.spot.done{opacity:.72;pointer-events:none}.spot.done i{background:#0b1113cc;border:0;box-shadow:0 0 0 2px #ffffff90;animation:none}.spot.done i::after{content:"✓";font-size:13px;font-weight:700}.spot.small{padding-right:12px;font-size:15px}.spot.live{pointer-events:none;margin-top:-46px}.spot.shake i{background:#d9a441}
+.timer{height:6px;border-radius:3px;background:#ffffff2b;overflow:hidden;margin-bottom:12px}.timer i{display:block;height:100%;background:#ff7a5c}
+#alarm{position:fixed;inset:0;z-index:2;pointer-events:none;box-shadow:inset 0 0 110px 10px #c9271caa;animation:alarm 1.5s ease-in-out infinite}#alarm.alert{box-shadow:inset 0 0 90px #d9a44188;animation:none}#alarm.dark{box-shadow:none;animation:none}#alarm b{position:absolute;left:50%;top:max(16px,env(safe-area-inset-top));transform:translateX(-50%);background:#a81f17;color:#fff;border-radius:8px;padding:8px 16px;font-size:18px;white-space:nowrap}#alarm.alert b{background:#d9a441;color:#191204}#alarm.dark b{background:#f3f5f4;color:#0d1416}@keyframes alarm{50%{box-shadow:inset 0 0 60px 0 #c9271c55}}
+.beat{display:flex;gap:20px;align-items:center}.beat .hold{flex:1}.beat .rate{display:block;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.beat div{width:96px}
 @keyframes pulse{0%{box-shadow:0 0 0 2px #fff,0 0 0 2px #ffffff99}70%,100%{box-shadow:0 0 0 2px #fff,0 0 0 16px #ffffff00}}
 #menu{position:fixed;inset:0;z-index:8;background:#05090bd0;backdrop-filter:blur(14px);display:grid;place-items:center}#menu>div{display:grid;gap:10px;width:min(320px,88vw)}#menu button{min-height:52px;background:#ffffff14}#menu button[aria-pressed]{display:flex;justify-content:space-between}#menu button[aria-pressed=true]{background:#ffffff14;box-shadow:none}#menu button em{font-style:normal}#menu [data-q=gfx]{display:flex;justify-content:space-between;align-items:center}#menu button.go{background:#f3f5f4}#menu [aria-pressed=true]::after{content:"On"}#menu [aria-pressed=false]::after{content:"Off"}
+#sut{position:fixed;inset:0;z-index:11;background:#131c20;overflow:auto}.sutin{max-width:1120px;margin:0 auto;padding:26px 22px 50px}.sutin>*+*,#sutb>*+*{margin-top:16px}#sutb p{max-width:72ch}.threads{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px 22px}.threads article>*+*{margin-top:6px}.threads canvas{width:100%;height:auto;border-radius:10px}.marks b{display:inline-block;margin-right:8px;padding:2px 10px;border-radius:6px;background:#ffffff1f;font-size:15px}.nd{display:flex;gap:18px;align-items:flex-start}.nd svg{width:92px;flex:none;background:#1d2a2f;border-radius:10px}.sizes{display:grid;gap:10px}.sizes div{display:grid;grid-template-columns:4em 1fr 13em;gap:16px;align-items:center}.sizes svg{width:100%;height:22px}.sizes b{font-size:20px}#pad{width:100%;height:auto;border-radius:12px;touch-action:manipulation;cursor:crosshair}#sutb .opts{max-width:640px}
+@media(max-width:640px){.sizes div{grid-template-columns:3.4em 1fr}.sizes span{grid-column:2}.tabs button{flex:1 1 30%;padding:10px 8px}}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:#ffb04f}
 /* the instrument lab */
 #lab{position:fixed;inset:0;z-index:10;background:#1d2a2f}#lib3{position:absolute;left:0;top:0;width:calc(100% - 440px);height:calc(100% - 190px);touch-action:none;cursor:grab}#lab.using #lib3{height:100%}
 .labtop{position:absolute;left:20px;top:16px;right:460px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;pointer-events:none;z-index:1}.labtop>*{pointer-events:auto}.labtop label{display:flex;gap:10px;align-items:center}.labtop select{margin:0;width:auto;background:var(--solid)}.labtop button{background:var(--deep)}.labtop button[aria-pressed=true]{background:#ffffff3d}.known{flex-basis:210px}.known .meter{margin:4px 0 0;height:7px}#libKnown{font-size:15px}
@@ -56,7 +62,7 @@ fieldset legend{padding:0;margin-bottom:8px;color:var(--soft);font-size:15px}.sw
 .hold{width:100%;min-height:72px;font-size:20px;touch-action:none;user-select:none;-webkit-user-select:none}.hold.down{background:#ffc58f;transform:scale(.985)}#useBox .say{margin-bottom:14px}
 @media(max-width:900px){#orPanel.side{left:0;right:0;top:auto;bottom:0;width:auto;max-height:60vh;border-radius:18px 18px 0 0;padding:20px 20px 24px}.stick{bottom:-24px;margin-inline:-20px;padding-inline:20px}body:has(#orPanel.side) #tools{left:auto;right:14px;top:12px}
 #lib3{width:100%;height:44%}#lab.using #lib3{height:56%}.labtop{right:90px;left:12px;top:10px;gap:8px}.labtop .known{display:none}#libInfo{left:0;width:auto;top:44%;bottom:118px;padding:16px 18px}#lab.using #libInfo{top:56%;bottom:0}#lab.drill #libInfo{bottom:0}#libGrid{right:0;height:118px;padding:6px 12px 10px;background:var(--solid)}#libGrid button{flex-basis:92px}#libGrid span{display:none}#libInfo h3{font-size:25px}}
-@media(max-width:640px){body{font-size:16px}h2{font-size:28px}#orPanel.talk{padding:8px 0 16px;min-height:130px;max-height:60vh}.face{width:44px;height:44px}.line{gap:12px}.say{font-size:17px}.pips{display:none}dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:8px}.team{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}.pack{align-items:flex-start;gap:14px}.pack img{width:116px}.spot{font-size:14px;padding:4px 12px 4px 6px;min-height:40px}.spot i{width:22px;height:22px}#orVit{font-size:12px;padding:5px 10px}#orVit b{font-size:15px;margin-left:6px}.cases{grid-template-columns:1fr 1fr}.cases button{padding:12px}.shelf{grid-template-columns:repeat(3,1fr)}.shelf button{font-size:13px}#hud{font-size:14px;padding:8px 11px}.labtop button,.labtop select{padding:8px 12px}}
+@media(max-width:640px){body{font-size:16px}h2{font-size:28px}#orPanel.talk{padding:8px 0 16px;min-height:130px;max-height:60vh}.face{width:44px;height:44px}.line{gap:12px}.say{font-size:17px}.pips{display:none}dl{grid-template-columns:1fr;gap:1px}dd{margin-bottom:8px}.team{grid-template-columns:1fr}.opts.three{grid-template-columns:1fr}.opts.three.six{grid-template-columns:1fr 1fr}.pack{align-items:flex-start;gap:14px}.pack img{width:116px}.spot{font-size:14px;padding:4px 12px 4px 6px;min-height:40px}.spot i{width:22px;height:22px}#orVit{font-size:12px;padding:5px 10px}#orVit b{font-size:15px;margin-left:6px}.cases{grid-template-columns:1fr 1fr}.cases button{padding:12px}.shelf{grid-template-columns:repeat(3,1fr)}.shelf button{font-size:13px}#hud{font-size:14px;padding:8px 11px}.labtop button,.labtop select{padding:8px 12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <canvas id="or3" role="img" aria-label="The hospital in 3D: the locker room, the scrub sink, the operating room and recovery."></canvas>
@@ -65,10 +71,10 @@ fieldset legend{padding:0;margin-bottom:8px;color:var(--soft);font-size:15px}.sw
 <div id="hud" hidden><b></b><span></span><div class="pips" aria-hidden="true"></div></div>
 <div id="tools"><button id="skip" hidden>Skip this part</button><button id="menuBtn">Menu</button></div>
 <main id="orPanel" class="title"><p>Setting up the operating room…</p></main>
-<div id="menu" role="dialog" aria-label="Menu" hidden><div><button data-q="resume" class="go">Keep playing</button><button data-q="lab">Instruments</button><button data-q="board">Patients</button><button data-q="music" aria-pressed="true">Music</button><button data-q="voice" aria-pressed="false">Voices</button><button data-q="gfx">Graphics <em>Auto</em></button><button data-q="home">Go home</button></div></div>
+<div id="menu" role="dialog" aria-label="Menu" hidden><div><button data-q="resume" class="go">Keep playing</button><button data-q="lab">Instruments</button><button data-q="sut">Sutures</button><button data-q="board">Patients</button><button data-q="music" aria-pressed="true">Music</button><button data-q="voice" aria-pressed="true">Voices</button><button data-q="gfx">Graphics <em>Auto</em></button><button data-q="home">Go home</button></div></div>
 <section id="lab" aria-label="Instrument lab" hidden>
   <canvas id="lib3" tabindex="0" role="img" aria-label="3D instrument. Drag or use the arrow keys to turn it."></canvas>
-  <div class="labtop"><div class="row" role="group" aria-label="Mode"><button data-m="look" aria-pressed="true">Explore</button><button data-m="drill" aria-pressed="false">Drill me</button></div><div id="libChips"></div><div class="known"><span id="libKnown"></span><div class="meter"><i id="libBar"></i></div></div></div>
+  <div class="labtop"><div class="row" role="group" aria-label="Mode"><button data-m="look" aria-pressed="true">Explore</button><button data-m="drill" aria-pressed="false">Drill me</button><button data-m="sut">Sutures</button></div><div id="libChips"></div><div class="known"><span id="libKnown"></span><div class="meter"><i id="libBar"></i></div></div></div>
   <div id="libInfo"></div><div id="libGrid"></div><button id="labClose" data-close="1">Close</button>
 </section>
 <script src="vendor/three.min.js"></script>
@@ -83,10 +89,15 @@ fieldset legend{padding:0;margin-bottom:8px;color:var(--soft);font-size:15px}.sw
 <script src="pieces/rig.js"></script>
 <script src="pieces/world.js"></script>
 <script src="pieces/instruments.js"></script>
+<script src="pieces/more-instruments.js"></script>
 <script src="pieces/cases.js"></script>
+<script src="pieces/voice.js"></script>
 <script src="pieces/music.js"></script>
 <script src="pieces/demo.js"></script>
 <script src="pieces/library.js"></script>
 <script src="pieces/or3d.js"></script>
+<script src="pieces/emergency.js"></script>
+<script src="pieces/table.js"></script>
+<script src="pieces/sutures.js"></script>
 <script src="pieces/shift.js"></script>
 </body></html>
