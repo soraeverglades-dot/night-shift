@@ -19,19 +19,25 @@ Play a scrub tech's whole night in 3D: get dressed, scrub in, pass the right ins
 
 ## How it's built
 
-Plain HTML, CSS and JavaScript, with [Three.js](https://threejs.org) for 3D and [cannon-es](https://github.com/pmndrs/cannon-es) for physics. There is nothing to install or build, and no image or sound files. Progress is saved only in your own browser.
+HTML, CSS and JavaScript, with [Three.js](https://threejs.org) for 3D and [cannon-es](https://github.com/pmndrs/cannon-es) for physics. There is nothing to install or build. Progress is saved only in your own browser.
+
+- **People:** 27 faces and six body types shaped from [MakeHuman](http://www.makehumancommunity.org) base assets (CC0). Scrubs and gowns were simulated as cloth in [Blender](https://www.blender.org). Skin, hair, caps and masks are made with code and fitted to each head.
+- **Rooms:** modeled in Blender, with real bounced light baked in. The surgical lamp, shadows and reflections are live.
+- **Graphics setting:** open Menu, then Graphics. Auto lowers the detail on slower computers.
 
 | File | What it is |
 |---|---|
 | `index.html` | The page and its styles |
 | `pieces/shift.js` | The night around the surgery: every stage, the locker room, the menus |
-| `pieces/or3d.js` | The operating room, the people, the physics and the surgery |
+| `pieces/or3d.js` | The operating room, the physics and the surgery |
 | `pieces/cases.js` | The nine patients and the sources |
+| `pieces/people.js`, `rig.js`, `hair.js` | Skin, clothes, movement and hair |
+| `pieces/world.js` | Rooms, the camera effects, and patients under blankets and drapes |
+| `pieces/people-data.js`, `pieces/room-*.js`, `art/` | The body shapes, rooms, skin and baked light |
 | `pieces/instruments.js` | The 50 instruments and their 3D models |
-| `pieces/demo.js` | What each instrument does, on practice materials |
-| `pieces/library.js` | The instrument lab and the drill |
+| `pieces/demo.js`, `pieces/library.js` | The instrument lab and the drill |
 | `pieces/music.js` | The music, made with code |
-| `vendor/` | Three.js 0.160 and cannon-es 0.20, both under the MIT license |
+| `vendor/` | Three.js 0.160 with its add-ons, and cannon-es 0.20, both under the MIT license |
 
 ## Please note
 
